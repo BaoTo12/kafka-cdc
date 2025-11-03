@@ -1,0 +1,31 @@
+{
+  "name": "debezium-postgres-orders",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "plugin.name": "pgoutput",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "debezium",
+    "database.password": "dbz",
+    "database.dbname": "ordersdb",
+    "database.server.name": "ordersdb-server",
+    "slot.name": "debezium_slot",
+    "publication.name": "dbz_pub",
+    "table.include.list": "public.orders,public.users",
+    "snapshot.mode": "initial",
+    "key.converter": "io.confluent.connect.avro.AvroConverter",
+    "key.converter.schema.registry.url": "http://schema-registry:8081",
+    "value.converter": "io.confluent.connect.avro.AvroConverter",
+    "value.converter.schema.registry.url": "http://schema-registry:8081",
+    "transforms": "unwrap,addMeta",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.addMeta.type": "org.apache.kafka.connect.transforms.InsertField$Value",
+    "transforms.addMeta.static.field": "connector",
+    "transforms.addMeta.static.value": "debezium-postgres-orders",
+    "errors.tolerance": "none",
+    "errors.deadletterqueue.topic.name": "dlq.orders",
+    "errors.deadletterqueue.context.headers.enable": "true",
+    "errors.deadletterqueue.topic.replication.factor": "1"
+  }
+}

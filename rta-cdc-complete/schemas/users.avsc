@@ -1,0 +1,11 @@
+{
+  "namespace": "com.example.avro",
+  "type": "record",
+  "name": "User",
+  "fields": [
+    {"name":"id","type":"string"},
+    {"name":"name","type":"string"},
+    {"name":"region","type":"string"},
+    {"name":"created_at","type":"string"}
+  ]
+}

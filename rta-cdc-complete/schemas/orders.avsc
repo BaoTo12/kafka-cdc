@@ -1,0 +1,14 @@
+{
+  "namespace": "com.example.avro",
+  "type": "record",
+  "name": "Order",
+  "fields": [
+    {"name":"id","type":"string"},
+    {"name":"user_id","type":"string"},
+    {"name":"amount","type":"double"},
+    {"name":"currency","type":["null","string"], "default": "USD"},
+    {"name":"status","type":"string"},
+    {"name":"created_at","type":"string"},
+    {"name":"updated_at","type":["null","string"], "default": null}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "namespace": "com.example.avro",
+  "type": "record",
+  "name": "OrderMetrics",
+  "fields": [
+    {"name":"window_start","type":"string"},
+    {"name":"window_end","type":"string"},
+    {"name":"region","type":"string"},
+    {"name":"total_orders","type":"long"},
+    {"name":"total_revenue","type":"double"},
+    {"name":"avg_order_value","type":"double"}
+  ]
+}
